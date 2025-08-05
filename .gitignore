@@ -1,0 +1,20 @@
+# Ignore Python compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Ignore environment
+env/
+venv/
+
+# Ignore Django DB and media/uploads
+*.sqlite3
+/media/
+/staticfiles/
+
+# VSCode settings
+.vscode/
+
+# Secret files
+.env

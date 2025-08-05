@@ -1,0 +1,89 @@
+{% extends 'crowdfundingApp/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<style>
+    .projects-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .project-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        width: 280px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease;
+        background-color: #fff;
+    }
+
+
+    .project-card h3 {
+        margin-top: 0;
+        font-size: 20px;
+        color: #2c3e50;
+    }
+
+    .project-card p {
+        color: #555;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .project-card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+
+    .project-card a {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 12px;
+        background-color: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .project-card a:hover {
+        background-color: #2980b9;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #34495e;
+    }
+</style>
+
+<h2>Latest Projects</h2>
+
+<div class="projects-container">
+    {% for project in projects %}
+    <div class="project-card">
+        <h3>{{ project.title }}</h3>
+
+        {% if project.image %}
+        <img src="{{ project.image.url }}" alt="Project Image">
+        {% endif %}
+
+        <p><strong>Target:</strong> {{ project.total_target }} EGP</p>
+        <p><strong>Start:</strong> {{ project.start_date }}</p>
+        <p><strong>End:</strong> {{ project.end_date }}</p>
+        <p><strong>Description:</strong> {{ project.details|truncatechars:20 }}</p>
+
+        <a href="{% url 'project_details' project.id %}">View Details</a>
+    </div>
+    {% empty %}
+    <p>No projects found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

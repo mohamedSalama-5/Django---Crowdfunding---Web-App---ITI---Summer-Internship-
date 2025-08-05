@@ -1,0 +1,73 @@
+{% extends 'crowdfundingApp/base.html' %}
+
+{% block title %}Delete Project{% endblock %}
+
+{% block content %}
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: auto;
+        background-color: #f9f9f9;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .delete-container h2 {
+        color: #c0392b;
+        margin-bottom: 15px;
+    }
+
+    .delete-container p {
+        color: #333;
+        font-size: 16px;
+    }
+
+    .delete-form {
+        margin-top: 20px;
+    }
+
+    .delete-btn,
+    .cancel-btn {
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .delete-btn {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+    }
+
+    .cancel-btn {
+        background-color: #7f8c8d;
+        color: white;
+        border: none;
+        margin-left: 10px;
+    }
+
+    .cancel-btn:hover {
+        background-color: #95a5a6;
+    }
+
+    .delete-btn:hover {
+        background-color: #c0392b;
+    }
+</style>
+
+<div class="delete-container">
+    <h2>Delete Project</h2>
+    <p>Are you sure you want to delete <strong>{{ project.title }}</strong>?</p>
+
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">Yes, Delete</button>
+        <a href="{% url 'my_projects' %}" class="cancel-btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}

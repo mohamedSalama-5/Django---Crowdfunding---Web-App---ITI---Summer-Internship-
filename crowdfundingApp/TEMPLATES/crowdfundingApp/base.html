@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            background-color: #5797dc;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 20px 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+    </style>
+    <title>{% block title %}Crowdfunding{% endblock %}</title>
+
+</head>
+
+<body>
+    <nav>
+        
+        <a href="{% url 'home' %}">Home</a> |
+        
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'create_project' %}">Create Project</a> |
+        <a href="{% url 'my_projects' %}">My Project</a> |
+
+        {% else %}
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'logout' %}">Logout</a>
+        {% endif %}
+
+    </nav>
+    <hr>
+    <h1>
+       
+        {% if request.user.is_authenticated %}
+        Welcome "{{ request.user.first_name }}" to  crowdfunding App
+        {% endif %}
+    </h1>
+    <hr>
+
+    {% block content %}{% endblock %}
+</body>
+
+</html>

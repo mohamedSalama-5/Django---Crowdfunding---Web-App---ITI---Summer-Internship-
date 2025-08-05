@@ -1,0 +1,74 @@
+{% extends 'crowdfundingApp/base.html' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<style>
+    .project-detail-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .project-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+    }
+
+    .project-card h2 {
+        color: #2c3e50;
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .project-card p {
+        color: #555;
+        margin-bottom: 12px;
+    }
+
+    .project-card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+
+    .fund-btn {
+        display: inline-block;
+        margin-top: 15px;
+        background-color: #28a745;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .fund-btn:hover {
+        background-color: #218838;
+    }
+</style>
+
+<div class="project-detail-container">
+    <div class="project-card">
+        <h2>{{ project.title }}</h2>
+
+        {% if project.image %}
+        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+        {% endif %}
+
+        <p><strong>Description:</strong> {{ project.details }}</p>
+        <p><strong>Total Target:</strong> {{ project.total_target }} EGP</p>
+        <p><strong>Start Date:</strong> {{ project.start_date }}</p>
+        <p><strong>End Date:</strong> {{ project.end_date }}</p>
+
+        <a href="#" class="fund-btn">Fund Now</a>
+    </div>
+</div>
+{% endblock %}
