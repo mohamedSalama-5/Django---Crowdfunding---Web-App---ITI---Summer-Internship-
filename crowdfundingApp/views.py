@@ -69,7 +69,7 @@ def register_view(request):
     return render(request, 'crowdfundingApp/register.html')
 
 
-# create project
+# create project ------------------------------------------------------------
 from .models import Project
 
 @login_required
@@ -97,11 +97,12 @@ def create_project(request):
     return render(request, 'crowdfundingApp/create_project.html')
 
 
-# show all projects in home page
+# show all projects in home page------------------------------
 def home(request):
     projects = Project.objects.all()
     return render(request, 'crowdfundingApp/home.html', {'projects': projects})
 
+# show my project function ---------------------------- 
 
 @login_required
 def my_projects(request):
@@ -109,7 +110,7 @@ def my_projects(request):
     return render(request, 'crowdfundingApp/my_projects.html', {'projects': user_projects})
 
 
-# edit project
+# edit project ---------------------------------------
 @login_required
 def edit_project(request, project_id):
     project = get_object_or_404(Project, id=project_id, owner=request.user)
@@ -129,7 +130,7 @@ def edit_project(request, project_id):
 
     return render(request, 'crowdfundingApp/edit_project.html', {'project': project})
 
-
+# login function -----------------------------
 @login_required
 def delete_project(request, project_id):
     project = get_object_or_404(Project, id=project_id, owner=request.user)
@@ -138,11 +139,12 @@ def delete_project(request, project_id):
         return redirect('my_projects')
     return render(request, 'crowdfundingApp/delete_project.html', {'project': project})
 
+# logout function -----------------------------
 def logout_view(request):
     logout(request)
     return redirect('login')
 
-
+# project view function ------------------------
 def project_view(request, project_id):
     project = get_object_or_404(Project, id=project_id)
     return render(request, 'crowdfundingApp/project_details.html', {'project': project})

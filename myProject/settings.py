@@ -78,8 +78,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'crowd_data',
-        'USER':'your UserName',
-        'PASSWORD': 'your password',
+        'USER':'postgres',
+        'PASSWORD': 'postgre@#',
         'HOST': 'localhost',
         'PORT': '5432',
     }
