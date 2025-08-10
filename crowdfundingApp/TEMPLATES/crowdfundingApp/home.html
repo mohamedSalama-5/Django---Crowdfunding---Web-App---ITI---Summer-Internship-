@@ -63,7 +63,7 @@
     }
 </style>
 
-<h2>Latest Projects</h2>
+<h2>  Latest Projects</h2>
 
 <div class="projects-container">
     {% for project in projects %}
@@ -73,7 +73,7 @@
         {% if project.image %}
         <img src="{{ project.image.url }}" alt="Project Image">
         {% endif %}
-
+        <p><strong>Owner: </strong> {{ project.owner.first_name}} {{ project.owner.last_name}}</p>
         <p><strong>Target:</strong> {{ project.total_target }} EGP</p>
         <p><strong>Start:</strong> {{ project.start_date }}</p>
         <p><strong>End:</strong> {{ project.end_date }}</p>
